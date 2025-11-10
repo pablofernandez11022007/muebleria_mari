@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mueblería Mari - Muebles y Decoración</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-content">
+                <div class="top-contact">
+                    <span><i class="fas fa-phone"></i> (591) - 71609949</span>
+                    <span><i class="fas fa-envelope"></i> info@muebleriamari.com</span>
+                </div>
+                <div class="top-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-couch"></i>
+                    <span>Mueblería Mari</span>
+                </a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar muebles y decoración..." id="searchInput">
+                    <button type="button" onclick="searchProducts()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="icon-btn" aria-label="Favoritos">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <button class="icon-btn" aria-label="Usuario">
+                        <i class="far fa-user"></i>
+                    </button>
+                    <button class="icon-btn cart-btn" onclick="openCart()" aria-label="Carrito">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="productos.html?cat=habitacion">Habitación</a></li>
+                <li><a href="productos.html?cat=living">Living y Sofás</a></li>
+                <li><a href="productos.html?cat=comedor">Comedor</a></li>
+                <li><a href="productos.html?cat=decoracion">Decoración</a></li>
+                <li><a href="productos.html?cat=iluminacion">Iluminación</a></li>
+                <li><a href="productos.html?cat=exterior">Jardín</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <div class="hero-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <span class="hero-subtitle">Bienvenido a Mueblería Mari</span>
+                        <h1 class="hero-title">Transforma tu hogar<br>con estilo y elegancia</h1>
+                        <p class="hero-description">Muebles de calidad premium con diseños exclusivos</p>
+                        <a href="productos.html" class="btn-primary">
+                            Ver Catálogo <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Envío Gratis</h3>
+                    <p>En todo Bolivia</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Pago Seguro</h3>
+                    <p>Múltiples opciones</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3>Calidad Garantizada</h3>
+                    <p>Productos premium</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Atención Personalizada</h3>
+                    <p>Asesoría profesional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explora Nuestras Categorías</h2>
+                <p>Encuentra el mueble perfecto para cada espacio</p>
+            </div>
+            
+            <div class="categories-grid">
+                <a href="productos.html?cat=habitacion" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Habitación</h3>
+                        <p>Camas, mesas de noche y más</p>
+                    </div>
+                </a>
+                
+                <a href="productos.html?cat=living" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Living y Sofás</h3>
+                        <p>Sofás, sillones y poltronas</p>
+                    </div>
+                </a>
+                
+                <a href="productos.html?cat=comedor" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Comedor</h3>
+                        <p>Mesas, sillas y bufeteras</p>
+                    </div>
+                </a>
+                
+                <a href="productos.html?cat=decoracion" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Decoración</h3>
+                        <p>Cuadros, jarrones y más</p>
+                    </div>
+                </a>
+                
+                <a href="productos.html?cat=iluminacion" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Iluminación</h3>
+                        <p>Lámparas y candelabros</p>
+                    </div>
+                </a>
+                
+                <a href="productos.html?cat=exterior" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Jardín</h3>
+                        <p>Muebles de exterior</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Preview -->
+    <section class="products-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Productos Destacados</h2>
+                <a href="productos.html" class="btn-view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="products-grid" id="featuredProducts">
+                <!-- Products loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Sobre Mueblería Mari</h3>
+                    <p>Más de 20 años ofreciendo muebles de calidad premium con diseños exclusivos para tu hogar.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categorías</h3>
+                    <ul>
+                        <li><a href="productos.html?cat=habitacion">Habitación</a></li>
+                        <li><a href="productos.html?cat=living">Living y Sofás</a></li>
+                        <li><a href="productos.html?cat=comedor">Comedor</a></li>
+                        <li><a href="productos.html?cat=decoracion">Decoración</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Información</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Métodos de Pago</a></li>
+                        <li><a href="#">Envíos y Entregas</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i> Santa Cruz, Bolivia</li>
+                        <li><i class="fas fa-phone"></i> +591 71609949</li>
+                        <li><i class="fas fa-envelope"></i> info@muebleriamari.com</li>
+                        <li><i class="fas fa-clock"></i> Lun - Sáb: 9:00 - 19:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mueblería Mari. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Mi Carrito</h3>
+            <button class="cart-close" onclick="closeCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Tu carrito está vacío</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">Bs.0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="goToCheckout()">
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+    <script src="inicio.js"></script>
+</body>
+</html>

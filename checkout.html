@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Mueblería Mari</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-content">
+                <div class="top-contact">
+                    <span><i class="fas fa-phone"></i> (591) - 71609949</span>
+                    <span><i class="fas fa-envelope"></i> info@muebleriamari.com</span>
+                </div>
+                <div class="top-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-couch"></i>
+                    <span>Mueblería Mari</span>
+                </a>
+                
+                <div class="checkout-steps-header">
+                    <div class="step-item active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Carrito</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item active">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Pago</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Confirmación</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Main -->
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-grid">
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <div class="summary-header">
+                        <i class="fas fa-receipt"></i>
+                        <h2>Resumen de tu Pedido</h2>
+                    </div>
+                    
+                    <div class="summary-items" id="summaryItems">
+                        <!-- Items loaded by JS -->
+                    </div>
+                    
+                    <div class="summary-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotalAmount">Bs.0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Envío:</span>
+                            <span id="shippingAmount">Gratis</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>Total a Pagar:</span>
+                            <span id="totalAmount">Bs.0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-section">
+                    <h2><i class="fas fa-wallet"></i> Selecciona tu Método de Pago</h2>
+                    <p class="payment-subtitle">Elige cómo deseas completar tu compra</p>
+                    
+                    <div class="payment-methods">
+                        <!-- QR Payment -->
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div class="payment-icon qr-icon">
+                                    <i class="fas fa-qrcode"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>Pago por QR</h3>
+                                    <p>Escanea el código QR con tu app bancaria</p>
+                                </div>
+                            </div>
+                            <button class="btn-payment qr" onclick="handleQRPayment()">
+                                <i class="fas fa-qrcode"></i>
+                                Generar Código QR
+                            </button>
+                        </div>
+
+                        <!-- Card Payment -->
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div class="payment-icon card-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>Tarjeta de Crédito/Débito</h3>
+                                    <p>Paga de forma segura con tu tarjeta</p>
+                                </div>
+                            </div>
+                            <button class="btn-payment card" onclick="handleCardPayment()">
+                                <i class="fas fa-credit-card"></i>
+                                Pagar con Tarjeta
+                            </button>
+                        </div>
+
+                        <!-- WhatsApp Payment -->
+                        <div class="payment-card featured">
+                            <div class="payment-badge">Recomendado</div>
+                            <div class="payment-header">
+                                <div class="payment-icon whatsapp-icon">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>Pedir por WhatsApp</h3>
+                                    <p>Completa tu compra directamente por WhatsApp</p>
+                                </div>
+                            </div>
+                            <button class="btn-payment whatsapp" onclick="handleWhatsAppPayment()">
+                                <i class="fab fa-whatsapp"></i>
+                                Continuar por WhatsApp
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>Compra 100% Segura</strong>
+                            <p>Tus datos están protegidos y encriptados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Sobre Mueblería Mari</h3>
+                    <p>Más de 20 años ofreciendo muebles de calidad premium.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i> Santa Cruz, Bolivia</li>
+                        <li><i class="fas fa-phone"></i> +591 71609949</li>
+                        <li><i class="fas fa-envelope"></i> info@muebleriamari.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mueblería Mari. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="checkout.js"></script>
+</body>
+</html>
